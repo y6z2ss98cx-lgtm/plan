@@ -54,6 +54,8 @@ button{font:inherit}
 .cp input{margin-top:5px;accent-color:var(--ink)}
 .set{font-size:14px;color:var(--mute)}
 .set input{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);padding:6px;border-radius:4px;margin-top:4px}
+.io{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.io button,.fl{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1.5px solid var(--ink);padding:8px 12px;min-height:42px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center}
+.set input[type=password]{width:100%}
 .sync{margin:6px 0 0;font-size:14px;color:var(--mute);max-width:46ch}
 @media(max-width:780px){.grid{grid-template-columns:1fr}.wrap{padding:16px 12px 40px}h1{font-size:22px}}
 </style>
@@ -88,7 +90,7 @@ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 function load(){try{return JSON.parse(localStorage.getItem("plan-v1"))||{}}catch(e){return{}}}
 let sync="local",ref=null,dirty=false,busy=false,tm=null;
 const SYNC={local:"Прогресс хранится только на этом устройстве",ok:"Прогресс синхронизирован между устройствами",wait:"Нет связи с хранилищем, показан прогресс с этого устройства"};
-function save(){try{localStorage.setItem("plan-v1",JSON.stringify(st))}catch(e){}if(ref){dirty=true;clearTimeout(tm);tm=setTimeout(push,500)}}
+function save(){try{localStorage.setItem("plan-v1",JSON.stringify(st))}catch(e){}if(ref){dirty=true;clearTimeout(tm);tm=setTimeout(push,500)}if(gh.tok){gd=true;clearTimeout(gt);gt=setTimeout(ghPush,700)}}
 async function push(){if(busy||!ref||!dirty)return;busy=true;dirty=false;const p=sync;
  try{await ref.set({start:st.start,done:st.done,cp:st.cp});sync="ok"}catch(e){sync="wait";dirty=true}
  busy=false;if(dirty&&sync==="ok")push();if(p!==sync)render()}
@@ -110,19 +112,71 @@ function render(){
  const all=[0,1,2,3,4,5,6].flatMap(i=>tasksFor(add(mon,i)));
  const bars=["py","en","el"].map(k=>{const a=all.filter(t=>t.s===k),n=a.filter(t=>st.done[t.id]).length;return `<div class="bar" style="--c:${SK[k].c}"><p><span>${SK[k].n}</span><b>${n} из ${a.length}</b></p><div><i style="width:${a.length?n/a.length*100:0}%"></i></div></div>`}).join("");
  const cps=Object.keys(CP).map(k=>`<div class="cp" style="--c:${SK[k].c}"><h3>${SK[k].n}</h3>${CP[k].map((x,j)=>`<label><input type="checkbox" data-c="${k}${j}"${st.cp[k+j]?" checked":""}> ${x}</label>`).join("")}</div>`).join("");
- $("#app").innerHTML=`<header><div><h1>Учебный график</h1><p class="sync" role="status">${SYNC[sync]}</p></div><div class="st"><p><b>${Math.max(w,1)}/12</b>неделя</p><p><b>${streak()}</b>серия без пропусков</p></div></header>
+ $("#app").innerHTML=`<header><div><h1>Учебный график</h1><p class="sync" role="status">${gh.tok?GS[gs]:SYNC[sync]}</p></div><div class="st"><p><b>${Math.max(w,1)}/12</b>неделя</p><p><b>${streak()}</b>серия без пропусков</p></div></header>
 <nav class="strip" aria-label="Дни недели">${strip}</nav>
 <div class="grid"><section class="main"><h2>${D[wd(d)]}, ${d.getDate()} ${M[d.getMonth()]}</h2>${body}</section>
-<aside><h2>Эта неделя</h2>${bars}<h2>Чек-поинты на 12 недель</h2>${cps}<label class="set">Первая неделя начинается с понедельника этой даты<br><input type="date" id="start" value="${st.start}"></label></aside></div>`;
+<aside><h2>Эта неделя</h2>${bars}<h2>Чек-поинты на 12 недель</h2>${cps}<label class="set">Первая неделя начинается с понедельника этой даты<br><input type="date" id="start" value="${st.start}"></label>
+${ghBlock()}
+<div class="io"><button data-x="out">Сохранить прогресс в файл</button><label class="fl">Загрузить из файла<input type="file" id="inp" accept="application/json,.json" hidden></label></div><p class="set">Файл с прогрессом можно хранить как копию или загрузить на другом устройстве.</p></aside></div>`;
 }
 function $(s){return document.querySelector(s)}
+let gh={tok:"",o:location.hostname.split(".")[0],r:location.pathname.split("/")[1]||""},gs="off",gd=false,gb=false,gt=null,gsha=null;
+try{gh.tok=localStorage.getItem("plan-gh")||""}catch(e){}
+if(gh.tok)gs="wait";
+const GS={off:"",ok:"Прогресс синхронизируется через GitHub",wait:"Нет связи с GitHub, прогресс сохранён на этом устройстве",err:"GitHub не принял токен или доступ: проверь токен"};
+const gu=()=>"https://api.github.com/repos/"+gh.o+"/"+gh.r+"/contents/progress.json";
+const gH=()=>({Authorization:"Bearer "+gh.tok,Accept:"application/vnd.github+json"});
+function ghBlock(){if(!/\.github\.io$/.test(location.hostname))return"";
+ return gh.tok?`<div class="io"><button data-x="untok">Отключить синхронизацию GitHub</button></div>`:`<label class="set">Синхронизация между устройствами через GitHub<br><input type="password" id="tok" placeholder="Вставь токен доступа" autocomplete="off"></label><div class="io"><button data-x="tok">Подключить</button></div>`}
+function adopt(o){if(!o||typeof o.done!=="object"||o.done===null)return;
+ if(typeof o.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(o.start))st.start=o.start;
+ st.done={};for(const k in o.done)if(o.done[k]==="f"||o.done[k]==="m")st.done[k]=o.done[k];
+ st.cp={};if(o.cp&&typeof o.cp==="object")for(const k in o.cp)if(o.cp[k]===true)st.cp[k]=true;
+ try{localStorage.setItem("plan-v1",JSON.stringify(st))}catch(e){}}
+async function ghPull(){if(!gh.tok)return;
+ try{const r=await fetch(gu(),{headers:gH(),cache:"no-store"});
+  if(r.status===404){gsha=null;gs="ok";if(Object.keys(st.done).length||Object.keys(st.cp).length){gd=true;await ghPush()}else render();return}
+  if(r.status===401||r.status===403){gs="err";render();return}
+  if(!r.ok)throw 0;
+  const j=await r.json();gsha=j.sha;
+  if(!gd&&!gb)adopt(JSON.parse(atob(j.content.replace(/\s/g,""))));
+  gs="ok";render()
+ }catch(e){gs="wait";render()}}
+async function ghPush(n=0){if(gb||!gh.tok||!gd)return;gb=true;gd=false;
+ try{const body={message:"progress",content:btoa(JSON.stringify({start:st.start,done:st.done,cp:st.cp}))};if(gsha)body.sha=gsha;
+  const r=await fetch(gu(),{method:"PUT",headers:gH(),body:JSON.stringify(body)});
+  if(r.status===401||r.status===403||r.status===404){gs="err";gd=true}
+  else if(r.status===409||r.status===422){
+   const g=await fetch(gu(),{headers:gH(),cache:"no-store"});
+   if(g.ok&&n<2){const j=await g.json();gsha=j.sha;
+    try{const o=JSON.parse(atob(j.content.replace(/\s/g,"")));
+     if(o&&o.done)for(const k in o.done)if(!(k in st.done)&&(o.done[k]==="f"||o.done[k]==="m"))st.done[k]=o.done[k];
+     if(o&&o.cp)for(const k in o.cp)if(o.cp[k]===true)st.cp[k]=true}catch(e){}
+    gb=false;gd=true;return ghPush(n+1)}
+   gs="wait";gd=true}
+  else if(!r.ok){gs="wait";gd=true}
+  else{gsha=(await r.json()).content.sha;gs="ok"}
+ }catch(e){gs="wait";gd=true}
+ gb=false;render()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&gh.tok&&!gd&&!gb)ghPull()});
+ghPull();
+function exportP(){try{const b=new Blob([JSON.stringify({start:st.start,done:st.done,cp:st.cp},null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="progress-"+today+".json";document.body.appendChild(a);a.click();a.remove()}catch(e){}}
+function importP(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o.done!=="object"||o.done===null)throw 0;
+ if(typeof o.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(o.start))st.start=o.start;
+ st.done={};for(const k in o.done)if(o.done[k]==="f"||o.done[k]==="m")st.done[k]=o.done[k];
+ st.cp={};if(o.cp&&typeof o.cp==="object")for(const k in o.cp)if(o.cp[k]===true)st.cp[k]=true;
+ save();render()}catch(e){alert("Не удалось прочитать файл прогресса")}};r.readAsText(f)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.d)sel=b.dataset.d;
  else if(b.dataset.t){const id=b.dataset.t,v=b.dataset.v;if(st.done[id]===v)delete st.done[id];else st.done[id]=v;save()}
+ else if(b.dataset.x==="out"){exportP();return}
+ else if(b.dataset.x==="tok"){const v=(($("#tok")||{}).value||"").trim();if(v){gh.tok=v;try{localStorage.setItem("plan-gh",v)}catch(e){}gs="wait";render();ghPull()}return}
+ else if(b.dataset.x==="untok"){gh.tok="";try{localStorage.removeItem("plan-gh")}catch(e){}gs="off";render();return}
  else return;
  render()});
 document.addEventListener("change",e=>{const c=e.target;
  if(c.dataset.c){st.cp[c.dataset.c]=c.checked;save()}
+ else if(c.id==="inp"&&c.files[0]){importP(c.files[0]);c.value=""}
  else if(c.id==="start"&&c.value){const x=dt(c.value);st.start=iso(add(x,-wd(x)));save();render()}});
 render();
 (async()=>{
