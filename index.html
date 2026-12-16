@@ -5,6 +5,10 @@
 <title>Учебный график</title>
 <meta name="claude:search" content="Браузерный планировщик учёбы: расписание на неделю, задачи на каждый день и домашние задания по английскому, Python и электротехнике. Можно отмечать выполненное, следить за серией без пропусков и чек-поинтами на 12 недель. Похож на трекер привычек.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#E8EEEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E171B" media="(prefers-color-scheme: dark)">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -56,6 +60,39 @@ button{font:inherit}
 .set input{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);padding:6px;border-radius:4px;margin-top:4px}
 .io{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.io button,.fl{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1.5px solid var(--ink);padding:8px 12px;min-height:42px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center}
 .set input[type=password]{width:100%}
+.mb{background:var(--ink);color:var(--bg);padding:16px 20px;margin:18px 0 0}.mb h2{margin:0 0 8px}.mb p{margin:0 0 8px;max-width:70ch}.mb button{color:var(--ink);background:var(--bg);border:0;padding:8px 14px;min-height:42px;border-radius:4px;cursor:pointer}
+.next{margin:16px 0 0;padding-top:12px;border-top:1.5px solid var(--line);max-width:62ch}
+.tabs{display:flex;gap:8px;margin:16px 0 0}
+.tabs button,.pn button{font:inherit;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);padding:8px 16px;min-height:42px;border-radius:4px;cursor:pointer}
+.tabs button.on,.pn button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pn{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.plan{background:var(--panel);border:1.5px solid var(--line);padding:20px;margin-top:14px}
+.wk{font:600 17px/1.3 Onest,sans-serif;margin:18px 0 6px}
+.pd{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.pd.now .pl b{text-decoration:underline;text-underline-offset:3px}
+.pl{margin:0}
+.pt{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:5px solid var(--c);padding:2px 0 2px 10px;margin:0 0 6px}
+.pt i{font-style:normal;color:var(--mute);font-size:14px}
+.pt input{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);padding:4px;border-radius:4px}
+.pt button{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:4px;min-height:32px;padding:0 10px;cursor:pointer}
+.add{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 10px;padding:0 0 16px;border-bottom:1.5px solid var(--line)}
+.add h3{flex:1 0 100%;margin:0;font:600 17px/1.3 Onest,sans-serif}
+.add label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:2px}
+.add .w{flex:1 1 220px}
+.add input,.add select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);padding:8px;border-radius:4px}
+.add button{font:inherit;background:var(--ink);color:var(--bg);border:0;padding:10px 16px;min-height:42px;border-radius:4px;cursor:pointer}
+@media(max-width:780px){.pd{grid-template-columns:1fr}}
+.rs{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}
+.rs input{flex:1 1 220px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);padding:8px;border-radius:4px}
+.qr{font-size:14px;color:var(--mute);display:flex;gap:4px;align-items:center}
+.qr button{font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);width:38px;height:38px;border-radius:4px;cursor:pointer}
+.qr button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tb{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--ink);color:var(--bg);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.tbn{flex:1 1 140px;font-size:14px}.tb b{font:700 22px/1 Unbounded,Onest,sans-serif}
+.tb button{font:inherit;color:var(--ink);background:var(--bg);border:0;padding:8px 14px;min-height:40px;border-radius:4px;cursor:pointer}
+.wrap:has(.tb){padding-bottom:110px}
+.lgs{margin:0 0 8px}.lg{display:inline-flex;gap:6px;align-items:center;margin-right:14px;font-size:14px}
+.le{margin:0 0 6px;border-left:5px solid var(--c);padding-left:10px;max-width:70ch}
 .sync{margin:6px 0 0;font-size:14px;color:var(--mute);max-width:46ch}
 @media(max-width:780px){.grid{grid-template-columns:1fr}.wrap{padding:16px 12px 40px}h1{font-size:22px}}
 </style>
@@ -65,12 +102,48 @@ button{font:inherit}
 <script>
 const D=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"],S=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
 const M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-const SK={py:{n:"Python",c:"var(--py)"},en:{n:"Английский",c:"var(--en)"},el:{n:"Электрика",c:"var(--el)"},rv:{n:"Обзор",c:"var(--mute)"}};
+const SK={py:{n:"Python",c:"var(--py)"},en:{n:"Английский",c:"var(--en)"},el:{n:"Электрика",c:"var(--el)"},rv:{n:"Обзор",c:"var(--mute)"},ot:{n:"Своё",c:"var(--ink)"}};
 const PY=["Введение, print() и переменные","Типы данных, ввод и вывод, операторы","Условия if / elif / else","Циклы while и for","Списки","Логические операции и обработка списков","Функции","Кортежи и словари","Исключения","Повторение модулей 1–4","Мини-проект, этап 1","Мини-проект, этап 2 и итоги"];
 const EN=["Алфавит, звуки, приветствия","Глагол to be","Артикли a / the, множественное число","Present Simple: привычки","Вопросы и отрицания","Числа, время, даты","There is / there are, предлоги места","Can, must, have to","Present Continuous","Past Simple: правильные глаголы","Past Simple: неправильные глаголы","Повторение и тест уровня"];
 const EL=["Заряд, напряжение, ток","Сопротивление и закон Ома","Мощность и энергия","Последовательное соединение","Параллельное соединение","Мультиметр и техника безопасности","Макетная плата: светодиод и резистор","Конденсаторы","Диоды и транзистор как ключ","Чтение электрических схем","Реле и простые датчики","Повторение и мини-проект"];
-const CP={py:["Закончил модули 1–2 курса","Написал 5 своих мини-программ","Решил лабораторную без подсказок","Закончил базовую часть курса"],en:["Выучил 200 слов","Записал минуту речи о себе","Прочитал короткий текст без словаря","Тест уровня: подтверждён A2"],el:["Решил 10 задач на закон Ома","Измерил напряжение батарейки мультиметром","Собрал схему со светодиодом","Прочитал простую схему сам"]};
+const CP={py:["Закончил модули 1 и 2 курса","Тест модуля 1: не меньше 70%","Написал визитку, конвертер и проверку високосного года","Написал игру «Угадай число» без подсказок"],en:["Посмотрел уроки 1–4","Посмотрел уроки 5–8","Выписал слова и конструкции из 8 уроков в тетрадь","Записал 8 голосовых заметок и нашёл по 2 ошибки"],el:["Знаю формулу закона Ома и единицы наизусть","Решил 20 задач на закон Ома и мощность","Проверил закон Ома в симуляторе","Рассчитал общее сопротивление двух схем"]};
+const M1=[
+{py:[["Cisco Python: Модуль 1, введение и первая программа","Пройти разделы модуля 1 до функции print(). Записать конспект из 5 строк своими словами и запустить 3 своих варианта print(), включая параметры sep и end"],["Cisco Python: Модуль 1, лабораторные и тест","Решить лабораторные модуля 1 без подсказок, затем пройти тест модуля. Цель: не меньше 70%. Неверные ответы разобрать и выписать"],["Python: мини-задача «Визитка»","Написать программу на 10–15 строк, которая печатает визитку: имя, город, цель обучения и рамку из символов. Использовать print() с sep и end"]],
+ el:[["Электрика, теория: напряжение, ток, сопротивление","Выписать на карточку определения и единицы (U — вольт, I — ампер, R — ом). Письменно ответить: чем напряжение отличается от тока? Объяснить через аналогию с водой в трубе"],["Электрика, практика: первая схема в симуляторе","Открыть бесплатный симулятор Falstad Circuit Simulator, собрать цепь из батареи, резистора и лампы. Менять сопротивление и записать ток для 3 значений"]]},
+{py:[["Cisco Python: Модуль 2, типы данных и переменные","Пройти разделы про числа, строки и переменные. Конспект: чем int, float и str отличаются друг от друга, по одному своему примеру для каждого"],["Cisco Python: Модуль 2, ввод и операторы","Пройти input() и операторы, решить лабораторные без подсказок. Отдельно потренировать int(), float() и str() на 5 своих примерах"],["Python: мини-задача «Конвертер температуры»","Написать программу: спрашивает градусы Цельсия и выводит Фаренгейты по формуле F = C × 9 / 5 + 32. Добавить второй конвертер на выбор, например километры в мили"]],
+ el:[["Электрика, теория: закон Ома","Выучить формулу I = U / R и три её вида. Решить 6 задач, по 2 на поиск I, U и R, например U = 12 В, R = 4 Ом, найти I"],["Электрика, практика: проверка закона Ома","В симуляторе Falstad подключить к источнику 5 В резисторы 100, 220 и 1000 Ом. Сравнить ток из симулятора с расчётом и записать результат в таблицу"]]},
+{py:[["Cisco Python: Модуль 3, логика и условия","Пройти разделы про булевы значения, операторы сравнения, if, elif и else. Конспект: когда нужен elif, а когда достаточно двух отдельных if, с примером"],["Cisco Python: Модуль 3, условия, лабораторные","Решить лабораторные по условиям без подсказок. Для каждой придумать 2 своих тестовых значения и проверить результат"],["Python: мини-задача «Високосный год»","Написать программу: пользователь вводит год, программа говорит, високосный он или нет. Проверить на годах 1900, 2000, 2024 и 2026"]],
+ el:[["Электрика, теория: мощность и энергия","Выучить формулу P = U × I, единицы ватт и киловатт-час. Решить 5 задач, например лампа на 12 В с током 0,5 А, найти мощность"],["Электрика, практика: мощность приборов дома","Найти наклейки с данными у 3 приборов дома и выписать мощность. Посчитать ток по формуле I = P / U при 220 В. Корпуса не вскрывать, только читать наклейку"]]},
+{py:[["Cisco Python: Модуль 3, цикл while","Пройти раздел про while, break и continue. Конспект: чем while отличается от if, и пример цикла с выходом через break"],["Cisco Python: Модуль 3, цикл for, лабораторные","Пройти for и range(), решить лабораторные без подсказок. Для каждой написать, сколько раз выполнится цикл"],["Python: мини-задача «Угадай число»","Написать игру: компьютер загадывает число от 1 до 100 (модуль random), пользователь угадывает, программа подсказывает «больше» или «меньше» и считает попытки"]],
+ el:[["Электрика, теория: последовательное и параллельное соединение","Выучить формулы: последовательно R = R1 + R2, параллельно 1/R = 1/R1 + 1/R2. Решить 4 задачи на общее сопротивление"],["Электрика, практика: две схемы в симуляторе","В Falstad собрать последовательную и параллельную цепи из резисторов 100 и 220 Ом. Сравнить общее сопротивление в симуляторе с расчётом и сохранить скриншоты"]]}];
+const ELT=["напряжение, ток, сопротивление","закон Ома","мощность и энергия","последовательное и параллельное соединение"];
+function m1(i,w){const W=M1[w-1],P=W.py,E=W.el,a=2*w-1,b=2*w,T=[];
+ const L=n=>"Полиглот, урок "+n;
+ const drill=n=>"Повторить вслух конструкции и фразы урока "+n+": каждую проговорить 3 раза, не глядя в тетрадь, затем записать на диктофон 5 своих предложений с этими конструкциями";
+ const lesson=(n,m)=>({s:"en",m:m,t:L(n),h:"Посмотреть урок "+n+" (около 45 минут) с паузами, повторяя фразы вслух за преподавателем. Затем выписать 5 новых слов и 3 конструкции в тетрадь"+(m===70?" и проговорить фразы урока вслух 3 раза":"")});
+ const en=[
+  w===1?["Подготовка к курсу","Найти уроки курса по порядку (smotrim.ru или YouTube), завести тетрадь для слов и конструкций и записать 10 английских слов, которые уже знаешь"]:["Закрепляем урок "+(b-2),drill(b-2)],
+  w===1?["Разминка перед первым уроком","Произнести вслух английский алфавит и счёт от 1 до 20, записать на диктофон и прослушать"]:["Второй проход: урок "+(b-2),"Пересмотреть самые трудные 10 минут урока "+(b-2)+" и ещё раз проговорить все его конструкции вслух"],
+  ["Закрепляем урок "+a,drill(a)],
+  ["Говорим по уроку "+a,"Составить 5 своих предложений по конструкциям урока "+a+", сказать вслух и записать на диктофон, прослушать и найти 2 ошибки"],
+  ["Повторяем неделю","Написать по памяти 10 слов и 3 конструкции из уроков "+a+(w>1?" и "+(b-2):"")+", проверить по тетради, ошибки выписать"]];
+ if(i<5)T.push({s:"en",m:20,t:en[i][0],h:en[i][1]});
+ if(i===0)T.push({s:"py",m:70,t:P[0][0],h:P[0][1]});
+ if(i===2)T.push({s:"py",m:70,t:P[1][0],h:P[1][1]});
+ if(i===4)T.push({s:"py",m:70,t:P[2][0],h:P[2][1]});
+ if(i===1)T.push(lesson(a,70));
+ if(i===3)T.push({s:"el",m:70,t:"Электрика: курс Осина и "+ELT[w-1],h:"Курс Осина «Основы электроники» (30 минут): посмотреть следующие 3–4 урока по порядку, с того места, где остановился, и перерисовать схемы из уроков. Расчёты (20 минут): "+E[0][1]+". Симулятор (20 минут): "+E[1][1]});
+ if(i===5){T.push(lesson(b,60));
+  T.push({s:"rv",m:15,t:w<4?"Обзор недели":"Итог месяца",h:w<4?"Отметить чек-поинты месяца и записать 3 вопроса на следующую неделю":"Посмотреть отметки по трём навыкам и написать 3 строки: что получилось, что нет, что изменить в следующем месяце"})}
+ return T}
+function nextNote(list,d){if(!list.length||!list.every(t=>st.done[t.id]))return"";
+ const n=tasksFor(add(d,1));
+ return `<p class="next"><b>На сегодня всё.</b> ${n.length?"Завтра: "+n.map(t=>t.t).join("; ")+".":"Завтра отдых."}</p>`}
+function monthBanner(){if(weekNo(dt(today))<5||st.ack1)return"";
+ const sum=["py","en","el"].map(k=>{const a=[...Array(28)].flatMap((_,i)=>tasksFor(add(dt(st.start),i))).filter(t=>t.s===k);return SK[k].n+": "+a.filter(t=>st.done[t.id]).length+" из "+a.length}).join(", ");
+ return `<section class="mb"><h2>Месяц 1 завершён</h2><p>Выполнено заданий: ${sum}.</p><p>Дальше, месяц 2. Python: списки и обработка списков. Английский: уроки 9–16 курса «Полиглот». Электрика: мультиметр, техника безопасности, затем макетная плата.</p><p>Подробные задания на месяц 2 я распишу так же, как на первый. Напиши мне в чат, когда будешь готов.</p><button data-x="ack">Понятно</button></section>`}
 function tasks(i,w){
+ if(w>=1&&w<=4)return m1(i,w);
  const k=Math.min(Math.max(w,1),12)-1,p=PY[k],e=EN[k],l=EL[k],T=[];
  const en=[["Слова: 10 новых","Выучить 10 слов в карточках и к каждому придумать своё предложение"],["Слушаем и повторяем","Прослушать короткий диалог 3 раза и повторить фразы вслух"],["Грамматика: "+e,"Сделать 10 упражнений по теме"],["Говорим вслух","Сказать 5 предложений о своём дне и записать на диктофон"],["Повторяем слова недели","Вспомнить все слова недели без подсказок"]];
  if(i<5)T.push({s:"en",m:20,t:en[i][0],h:en[i][1]});
@@ -92,14 +165,20 @@ let sync="local",ref=null,dirty=false,busy=false,tm=null;
 const SYNC={local:"Прогресс хранится только на этом устройстве",ok:"Прогресс синхронизирован между устройствами",wait:"Нет связи с хранилищем, показан прогресс с этого устройства"};
 function save(){try{localStorage.setItem("plan-v1",JSON.stringify(st))}catch(e){}if(ref){dirty=true;clearTimeout(tm);tm=setTimeout(push,500)}if(gh.tok){gd=true;clearTimeout(gt);gt=setTimeout(ghPush,700)}}
 async function push(){if(busy||!ref||!dirty)return;busy=true;dirty=false;const p=sync;
- try{await ref.set({start:st.start,done:st.done,cp:st.cp});sync="ok"}catch(e){sync="wait";dirty=true}
+ try{await ref.set(snap());sync="ok"}catch(e){sync="wait";dirty=true}
  busy=false;if(dirty&&sync==="ok")push();if(p!==sync)render()}
 let st=load();const today=iso(new Date());
 if(!st.start)st.start=iso(add(dt(today),-wd(dt(today))));
-st.done=st.done||{};st.cp=st.cp||{};
+st.done=st.done||{};st.cp=st.cp||{};st.move=st.move||{};st.custom=st.custom||[];st.res=st.res||{};
 let sel=today;
 const weekNo=d=>Math.floor(Math.round((d-dt(st.start))/864e5)/7)+1;
-const tasksFor=d=>tasks(wd(d),weekNo(d)).map((t,k)=>({...t,id:iso(d)+"|"+k}));
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function base(d){return tasks(wd(d),weekNo(d)).map((t,k)=>({...t,id:iso(d)+"|"+k}))}
+function tasksFor(d){const x=iso(d);
+ const own=base(d).filter(t=>!st.move[t.id]||st.move[t.id]===x);
+ const into=Object.keys(st.move).filter(id=>st.move[id]===x&&id.split("|")[0]!==x).map(id=>{const q=id.split("|");return base(dt(q[0]))[+q[1]]}).filter(Boolean);
+ const cu=st.custom.filter(c=>c.date===x).map(c=>({s:c.s,m:c.m,t:esc(c.t),h:esc(c.h),id:c.id,c:1}));
+ return own.concat(into,cu)}
 const any=d=>tasksFor(d).some(t=>st.done[t.id]);
 function streak(){let n=0,d=dt(today);if(wd(d)<6&&!any(d))d=add(d,-1);
  for(let c=0;c<400;c++){if(wd(d)<6){if(any(d))n++;else break}d=add(d,-1)}return n}
@@ -108,18 +187,77 @@ function render(){
  let strip="";
  for(let i=0;i<7;i++){const x=add(mon,i),ts=tasksFor(x);
   strip+=`<button class="day${iso(x)===sel?" on":""}${iso(x)===today?" now":""}" data-d="${iso(x)}"><span>${S[i]}</span><b>${x.getDate()}</b><i>${ts.map(t=>`<u class="${st.done[t.id]?"f":""}" style="--c:${SK[t.s].c}"></u>`).join("")}</i></button>`}
- const body=list.length?list.map(t=>{const v=st.done[t.id];return `<article class="t" style="--c:${SK[t.s].c}"><p class="meta"><b>${SK[t.s].n}</b>, ${t.m} мин</p><h3>${t.t}</h3><p class="hw"><b>Домашнее задание:</b> ${t.h}</p><div class="ac"><button class="${v==="f"?"on":""}" data-t="${t.id}" data-v="f">Сделано</button><button class="${v==="m"?"on":""}" data-t="${t.id}" data-v="m">Только 15 минут</button></div></article>`}).join(""):`<p class="rest">Сегодня отдых. Ничего делать не нужно: мозгу нужно время, чтобы закрепить неделю.</p>`;
+ const body=list.length?list.map(t=>{const v=st.done[t.id];return `<article class="t" style="--c:${SK[t.s].c}"><p class="meta"><b>${SK[t.s].n}</b>, ${t.m} мин</p><h3>${t.t}</h3>${t.h?`<p class="hw"><b>Домашнее задание:</b> ${t.h}</p>`:""}<div class="ac"><button class="${v==="f"?"on":""}" data-t="${t.id}" data-v="f">Сделано</button><button class="${v==="m"?"on":""}" data-t="${t.id}" data-v="m">Только 15 минут</button><button data-ts="${t.id}">Таймер ${t.m} мин</button></div>${resBox(t,v)}</article>`}).join(""):`<p class="rest">Сегодня отдых. Ничего делать не нужно: мозгу нужно время, чтобы закрепить неделю.</p>`;
  const all=[0,1,2,3,4,5,6].flatMap(i=>tasksFor(add(mon,i)));
  const bars=["py","en","el"].map(k=>{const a=all.filter(t=>t.s===k),n=a.filter(t=>st.done[t.id]).length;return `<div class="bar" style="--c:${SK[k].c}"><p><span>${SK[k].n}</span><b>${n} из ${a.length}</b></p><div><i style="width:${a.length?n/a.length*100:0}%"></i></div></div>`}).join("");
  const cps=Object.keys(CP).map(k=>`<div class="cp" style="--c:${SK[k].c}"><h3>${SK[k].n}</h3>${CP[k].map((x,j)=>`<label><input type="checkbox" data-c="${k}${j}"${st.cp[k+j]?" checked":""}> ${x}</label>`).join("")}</div>`).join("");
- $("#app").innerHTML=`<header><div><h1>Учебный график</h1><p class="sync" role="status">${gh.tok?GS[gs]:SYNC[sync]}</p></div><div class="st"><p><b>${Math.max(w,1)}/12</b>неделя</p><p><b>${streak()}</b>серия без пропусков</p></div></header>
-<nav class="strip" aria-label="Дни недели">${strip}</nav>
-<div class="grid"><section class="main"><h2>${D[wd(d)]}, ${d.getDate()} ${M[d.getMonth()]}</h2>${body}</section>
-<aside><h2>Эта неделя</h2>${bars}<h2>Чек-поинты на 12 недель</h2>${cps}<label class="set">Первая неделя начинается с понедельника этой даты<br><input type="date" id="start" value="${st.start}"></label>
+ $("#app").innerHTML=`${timerBar()}<header><div><h1>Учебный график</h1><p class="sync" role="status">${gh.tok?GS[gs]:SYNC[sync]}</p></div><div class="st"><p><b>${Math.max(w,1)}/12</b>неделя</p><p><b>${streak()}</b>серия без пропусков</p></div></header>
+${tabsBar()}${tab==="plan"?planView():tab==="log"?logView():`${monthBanner()}<nav class="strip" aria-label="Дни недели">${strip}</nav>
+<div class="grid"><section class="main"><h2>${D[wd(d)]}, ${d.getDate()} ${M[d.getMonth()]}</h2>${body}${nextNote(list,d)}</section>
+<aside><h2>Эта неделя</h2>${bars}<h2>Чек-поинты месяца</h2>${cps}<label class="set">Первая неделя начинается с понедельника этой даты<br><input type="date" id="start" value="${st.start}"></label>
 ${ghBlock()}
-<div class="io"><button data-x="out">Сохранить прогресс в файл</button><label class="fl">Загрузить из файла<input type="file" id="inp" accept="application/json,.json" hidden></label></div><p class="set">Файл с прогрессом можно хранить как копию или загрузить на другом устройстве.</p></aside></div>`;
+<div class="io"><button data-x="out">Сохранить прогресс в файл</button><label class="fl">Загрузить из файла<input type="file" id="inp" accept="application/json,.json" hidden></label></div><p class="set">Файл с прогрессом можно хранить как копию или загрузить на другом устройстве.</p></aside></div>`}`;
 }
 function $(s){return document.querySelector(s)}
+let tab="day",pm="week";
+let tmr=null;try{tmr=JSON.parse(localStorage.getItem("plan-tm"))}catch(e){}
+function tsave(){try{if(tmr)localStorage.setItem("plan-tm",JSON.stringify(tmr));else localStorage.removeItem("plan-tm")}catch(e){}}
+function tleft(){return tmr?(tmr.p!=null?tmr.p:Math.max(0,tmr.end-Date.now())):0}
+function fmt(ms){const q=Math.ceil(ms/1000);return pad(Math.floor(q/60))+":"+pad(q%60)}
+function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.connect(g);g.connect(A.destination);o.frequency.value=880;g.gain.value=.2;o.start();setTimeout(()=>{o.stop();A.close()},700);if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(e){}}
+function timerBar(){if(!tmr||typeof tmr.t!=="string")return"";const fin=tmr.p==null&&tleft()<=0;
+ return `<div class="tb" role="status"><span class="tbn">${tmr.t}</span><b id="tbt">${fmt(tleft())}</b>${fin?`<button data-x="tdone">Отметить сделано</button>`:(tmr.p!=null?`<button data-x="tresume">Продолжить</button>`:`<button data-x="tpause">Пауза</button>`)}<button data-x="tstop">Стоп</button></div>`}
+if(typeof setInterval!=="undefined")setInterval(()=>{if(!tmr||tmr.p!=null)return;const l=tleft(),e=document.getElementById("tbt");if(e)e.textContent=fmt(l);if(l<=0&&!tmr.fin){tmr.fin=1;tsave();beep();render()}},1000);
+function resBox(t,v){if(!v)return"";const o=st.res[t.id]||{};
+ return `<div class="rs"><input type="text" data-r="${t.id}" value="${esc(o.r||"")}" placeholder="Результат, например 8 из 10" maxlength="80" aria-label="Результат занятия"><span class="qr">Как прошло: ${[1,2,3,4,5].map(n=>`<button data-rt="${t.id}" data-v="${n}" class="${o.q===n?"on":""}" aria-label="Оценка ${n}">${n}</button>`).join("")}</span></div>`}
+function stats(){const cur=Math.max(weekNo(dt(today)),1),f=Math.max(1,cur-7),rows=[],log=[];
+ for(let w=1;w<=cur;w++){const r={w,min:{py:0,en:0,el:0},q:{py:[],en:[],el:[]}};
+  for(let i=0;i<7;i++){const d=add(dt(st.start),(w-1)*7+i);
+   tasksFor(d).forEach(t=>{const v=st.done[t.id];if(!v)return;
+    if(t.s in r.min){r.min[t.s]+=v==="m"?15:t.m;const q=(st.res[t.id]||{}).q;if(q)r.q[t.s].push(q)}
+    const o=st.res[t.id];if(o&&(o.r||o.q))log.push({d:iso(d),s:t.s,t:t.t,r:o.r||"",q:o.q||0})})}
+  if(w>=f)rows.push(r)}
+ log.reverse();return{rows:rows,log:log.slice(0,40)}}
+function chartMin(rows){const W=340,H=170,L=36,B=24,T=8,n=rows.length,ymax=Math.max(60,Math.ceil(Math.max(...rows.map(r=>r.min.py+r.min.en+r.min.el))/60)*60),bw=(W-L-6)/n;
+ let g=`<line x1="${L}" y1="${H-B}" x2="${W-4}" y2="${H-B}" style="stroke:var(--line)"/>`;
+ [0,.5,1].forEach(f=>{const y=H-B-(H-B-T)*f;g+=`<text x="${L-4}" y="${y+4}" text-anchor="end" style="fill:var(--mute)" font-size="10">${+(ymax*f/60).toFixed(1)} ч</text>`});
+ rows.forEach((r,i)=>{let y=H-B;const x=L+i*bw+bw*.18;["py","en","el"].forEach(k=>{const h=(H-B-T)*r.min[k]/ymax;y-=h;g+=`<rect x="${x}" y="${y}" width="${bw*.64}" height="${h}" style="fill:${SK[k].c}"/>`});g+=`<text x="${x+bw*.32}" y="${H-8}" text-anchor="middle" style="fill:var(--mute)" font-size="10">${r.w}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Часы занятий по неделям" style="width:100%;height:auto;max-width:520px">${g}</svg>`}
+function chartQ(rows){const W=340,H=150,L=24,B=22,T=8,n=rows.length,bw=(W-L-10)/n;let g="";
+ [1,3,5].forEach(v=>{const y=H-B-(H-B-T)*(v-1)/4;g+=`<line x1="${L}" y1="${y}" x2="${W-4}" y2="${y}" style="stroke:var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end" style="fill:var(--mute)" font-size="10">${v}</text>`});
+ ["py","en","el"].forEach(k=>{const pts=rows.map((r,i)=>r.q[k].length?[L+i*bw+bw/2,H-B-(H-B-T)*(r.q[k].reduce((a,b)=>a+b,0)/r.q[k].length-1)/4]:null).filter(Boolean);
+  if(pts.length>1)g+=`<polyline fill="none" stroke-width="2" style="stroke:${SK[k].c}" points="${pts.map(p=>p.join(",")).join(" ")}"/>`;
+  pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" style="fill:${SK[k].c}"/>`)});
+ rows.forEach((r,i)=>g+=`<text x="${L+i*bw+bw/2}" y="${H-6}" text-anchor="middle" style="fill:var(--mute)" font-size="10">${r.w}</text>`);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Самооценка занятий по неделям" style="width:100%;height:auto;max-width:520px">${g}</svg>`}
+function logView(){const x=stats(),leg=["py","en","el"].map(k=>`<span class="lg"><u style="--c:${SK[k].c};background:${SK[k].c}"></u>${SK[k].n}</span>`).join("");
+ return `<section class="plan"><h2>Часы занятий по неделям</h2><div class="lgs">${leg}</div>${chartMin(x.rows)}<h2>Как прошли занятия (самооценка 1–5)</h2>${chartQ(x.rows)}<h2>Записи</h2>${x.log.length?x.log.map(e=>`<p class="le" style="--c:${SK[e.s]?SK[e.s].c:"var(--ink)"}"><b>${e.d.slice(8)}.${e.d.slice(5,7)}</b> ${e.t}${e.r?`, результат: <b>${esc(e.r)}</b>`:""}${e.q?`, оценка ${e.q} из 5`:""}</p>`).join(""):`<p class="rest">Пока записей нет. Когда отметишь занятие, под ним появится поле для результата и оценка.</p>`}</section>`}
+if(typeof navigator!=="undefined"&&"serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+function snap(){return{start:st.start,done:st.done,cp:st.cp,move:st.move,custom:st.custom,res:st.res}}
+function normX(o){const R=/^\d{4}-\d{2}-\d{2}$/;st.move={};
+ if(o.move&&typeof o.move==="object")for(const k in o.move)if(/^\d{4}-\d{2}-\d{2}\|\d+$/.test(k)&&R.test(o.move[k]))st.move[k]=o.move[k];
+ st.custom=Array.isArray(o.custom)?o.custom.filter(c=>c&&R.test(c.date)).slice(0,300).map(c=>({id:String(c.id||"").replace(/[^\w-]/g,"").slice(0,40),date:c.date,s:["py","en","el","ot"].includes(c.s)?c.s:"ot",m:Math.min(Math.max(+c.m||30,5),300),t:String(c.t||"").slice(0,120),h:String(c.h||"").slice(0,400)})).filter(c=>c.id):[];
+ st.res={};if(o.res&&typeof o.res==="object")for(const k in o.res){if(!/^(\d{4}-\d{2}-\d{2}\|\d+|c[\w-]{1,39})$/.test(k))continue;const v=o.res[k]||{};st.res[k]={r:String(v.r||"").slice(0,80),q:[1,2,3,4,5].includes(+v.q)?+v.q:0}}}
+function moveTask(id,date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+ const c=st.custom.find(x=>x.id===id);
+ if(c)c.date=date;else if(id.split("|")[0]===date)delete st.move[id];else st.move[id]=date;
+ save();render()}
+function tabsBar(){return `<div class="tabs"><button class="${tab==="day"?"on":""}" data-tab="day">День</button><button class="${tab==="plan"?"on":""}" data-tab="plan">Неделя и месяц</button><button class="${tab==="log"?"on":""}" data-tab="log">Журнал</button></div>`}
+function planView(){
+ const w=weekNo(dt(sel)),wk0=pm==="week"?w:Math.floor((w-1)/4)*4+1,n=pm==="week"?1:4,first=add(dt(st.start),(wk0-1)*7);
+ let out="";
+ for(let i=0;i<7*n;i++){const x=add(first,i),ts=tasksFor(x);
+  if(i%7===0)out+=`<h3 class="wk">Неделя ${wk0+i/7}</h3>`;
+  out+=`<div class="pd${iso(x)===today?" now":""}"><p class="pl"><b>${S[wd(x)]}</b> ${x.getDate()} ${M[x.getMonth()]}</p><div>${ts.length?ts.map(t=>`<div class="pt" style="--c:${SK[t.s].c}${st.done[t.id]?";opacity:.65":""}"><span>${st.done[t.id]?"✓ ":""}${t.t} <i>${t.m} мин</i></span><input type="date" data-mv="${t.id}" value="${iso(x)}" aria-label="Перенести на другую дату">${t.c?`<button data-x="del" data-t="${t.id}" aria-label="Удалить задачу">✕</button>`:""}</div>`).join(""):`<p class="rest">Отдых</p>`}</div></div>`}
+ return `<section class="plan"><div class="pn"><button data-nav="-1">Назад</button><button class="${pm==="week"?"on":""}" data-pm="week">Неделя</button><button class="${pm==="month"?"on":""}" data-pm="month">Месяц</button><button data-nav="1">Вперёд</button></div>
+<div class="add"><h3>Добавить свою задачу</h3>
+<label>Дата<input type="date" id="cd" value="${sel}"></label>
+<label>Навык<select id="cs"><option value="ot">Своё</option><option value="py">Python</option><option value="en">Английский</option><option value="el">Электрика</option></select></label>
+<label>Минут<input type="number" id="cm" value="30" min="5" max="300"></label>
+<label class="w">Название<input type="text" id="ct" maxlength="120"></label>
+<label class="w">Домашнее задание или заметка<input type="text" id="ch" maxlength="400"></label>
+<button data-x="add">Добавить</button></div>
+<p class="set">Чтобы перенести занятие, выбери новую дату справа от него: отметка о выполнении переедет вместе с ним.</p>${out}</section>`}
 let gh={tok:"",o:location.hostname.split(".")[0],r:location.pathname.split("/")[1]||""},gs="off",gd=false,gb=false,gt=null,gsha=null;
 try{gh.tok=localStorage.getItem("plan-gh")||""}catch(e){}
 if(gh.tok)gs="wait";
@@ -131,7 +269,7 @@ function ghBlock(){if(!/\.github\.io$/.test(location.hostname))return"";
 function adopt(o){if(!o||typeof o.done!=="object"||o.done===null)return;
  if(typeof o.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(o.start))st.start=o.start;
  st.done={};for(const k in o.done)if(o.done[k]==="f"||o.done[k]==="m")st.done[k]=o.done[k];
- st.cp={};if(o.cp&&typeof o.cp==="object")for(const k in o.cp)if(o.cp[k]===true)st.cp[k]=true;
+ st.cp={};if(o.cp&&typeof o.cp==="object")for(const k in o.cp)if(o.cp[k]===true)st.cp[k]=true;normX(o);
  try{localStorage.setItem("plan-v1",JSON.stringify(st))}catch(e){}}
 async function ghPull(){if(!gh.tok)return;
  try{const r=await fetch(gu(),{headers:gH(),cache:"no-store"});
@@ -143,7 +281,7 @@ async function ghPull(){if(!gh.tok)return;
   gs="ok";render()
  }catch(e){gs="wait";render()}}
 async function ghPush(n=0){if(gb||!gh.tok||!gd)return;gb=true;gd=false;
- try{const body={message:"progress",content:btoa(JSON.stringify({start:st.start,done:st.done,cp:st.cp}))};if(gsha)body.sha=gsha;
+ try{const body={message:"progress",content:btoa(JSON.stringify(snap()))};if(gsha)body.sha=gsha;
   const r=await fetch(gu(),{method:"PUT",headers:gH(),body:JSON.stringify(body)});
   if(r.status===401||r.status===403||r.status===404){gs="err";gd=true}
   else if(r.status===409||r.status===422){
@@ -160,22 +298,36 @@ async function ghPush(n=0){if(gb||!gh.tok||!gd)return;gb=true;gd=false;
  gb=false;render()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&gh.tok&&!gd&&!gb)ghPull()});
 ghPull();
-function exportP(){try{const b=new Blob([JSON.stringify({start:st.start,done:st.done,cp:st.cp},null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="progress-"+today+".json";document.body.appendChild(a);a.click();a.remove()}catch(e){}}
+function exportP(){try{const b=new Blob([JSON.stringify(snap(),null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="progress-"+today+".json";document.body.appendChild(a);a.click();a.remove()}catch(e){}}
 function importP(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o.done!=="object"||o.done===null)throw 0;
  if(typeof o.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(o.start))st.start=o.start;
  st.done={};for(const k in o.done)if(o.done[k]==="f"||o.done[k]==="m")st.done[k]=o.done[k];
- st.cp={};if(o.cp&&typeof o.cp==="object")for(const k in o.cp)if(o.cp[k]===true)st.cp[k]=true;
+ st.cp={};if(o.cp&&typeof o.cp==="object")for(const k in o.cp)if(o.cp[k]===true)st.cp[k]=true;normX(o);
  save();render()}catch(e){alert("Не удалось прочитать файл прогресса")}};r.readAsText(f)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.d)sel=b.dataset.d;
+ else if(b.dataset.x==="del"){const id=b.dataset.t;st.custom=st.custom.filter(c=>c.id!==id);delete st.done[id];save()}
+ else if(b.dataset.x==="add"){const t=($("#ct").value||"").trim(),dd=$("#cd").value;if(!t||!/^\d{4}-\d{2}-\d{2}$/.test(dd))return;st.custom.push({id:"c"+Date.now().toString(36),date:dd,s:$("#cs").value,m:Math.min(Math.max(+$("#cm").value||30,5),300),t:t.slice(0,120),h:($("#ch").value||"").trim().slice(0,400)});save()}
+ else if(b.dataset.tab)tab=b.dataset.tab;
+ else if(b.dataset.pm)pm=b.dataset.pm;
+ else if(b.dataset.nav)sel=iso(add(dt(sel),+b.dataset.nav*(pm==="week"?7:28)));
+ else if(b.dataset.rt){const id=b.dataset.rt,q=+b.dataset.v,o=st.res[id]=st.res[id]||{r:"",q:0};o.q=o.q===q?0:q;save()}
+ else if(b.dataset.ts){const t=tasksFor(dt(sel)).find(x=>x.id===b.dataset.ts);if(t){tmr={id:t.id,t:t.t,end:Date.now()+t.m*60000,p:null};tsave()}}
+ else if(b.dataset.x==="tpause"&&tmr){tmr.p=Math.max(0,tmr.end-Date.now());tsave()}
+ else if(b.dataset.x==="tresume"&&tmr){tmr.end=Date.now()+tmr.p;tmr.p=null;tsave()}
+ else if(b.dataset.x==="tstop"){tmr=null;tsave()}
+ else if(b.dataset.x==="tdone"&&tmr){st.done[tmr.id]="f";tmr=null;tsave();save()}
  else if(b.dataset.t){const id=b.dataset.t,v=b.dataset.v;if(st.done[id]===v)delete st.done[id];else st.done[id]=v;save()}
  else if(b.dataset.x==="out"){exportP();return}
  else if(b.dataset.x==="tok"){const v=(($("#tok")||{}).value||"").trim();if(v){gh.tok=v;try{localStorage.setItem("plan-gh",v)}catch(e){}gs="wait";render();ghPull()}return}
+ else if(b.dataset.x==="ack"){st.ack1=true;save();render();return}
  else if(b.dataset.x==="untok"){gh.tok="";try{localStorage.removeItem("plan-gh")}catch(e){}gs="off";render();return}
  else return;
  render()});
 document.addEventListener("change",e=>{const c=e.target;
  if(c.dataset.c){st.cp[c.dataset.c]=c.checked;save()}
+ else if(c.dataset.r!==undefined){const o=st.res[c.dataset.r]=st.res[c.dataset.r]||{r:"",q:0};o.r=c.value.trim().slice(0,80);save()}
+ else if(c.dataset.mv){moveTask(c.dataset.mv,c.value)}
  else if(c.id==="inp"&&c.files[0]){importP(c.files[0]);c.value=""}
  else if(c.id==="start"&&c.value){const x=dt(c.value);st.start=iso(add(x,-wd(x)));save();render()}});
 render();
