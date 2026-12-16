@@ -7,14 +7,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#E8EEEC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E171B" media="(prefers-color-scheme: dark)">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#4F8CFF">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Rubik:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#E8EEEC;--grid:#D5DEDB;--ink:#16222B;--mute:#55646C;--line:#B9C5C2;--panel:#F7FAF9;--py:#0B7A75;--en:#3F4BC9;--el:#A8640A}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E171B;--grid:#18252A;--ink:#E4ECEA;--mute:#8E9CA2;--line:#2B3A41;--panel:#142027;--py:#3CC6BE;--en:#98A0FF;--el:#F0A63A}}
-:root[data-theme="dark"]{--bg:#0E171B;--grid:#18252A;--ink:#E4ECEA;--mute:#8E9CA2;--line:#2B3A41;--panel:#142027;--py:#3CC6BE;--en:#98A0FF;--el:#F0A63A}
+--bg:#EEF0FF;--grid:#D9DDFB;--ink:#1C1A4B;--mute:#5A5890;--line:#C9CCF5;--panel:#FFFFFF;--py:#19C37D;--en:#FF5C8A;--el:#FFC400;--ol:#1C1A4B;--ok:#19C37D}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif}
@@ -95,6 +92,51 @@ button{font:inherit}
 .le{margin:0 0 6px;border-left:5px solid var(--c);padding-left:10px;max-width:70ch}
 .sync{margin:6px 0 0;font-size:14px;color:var(--mute);max-width:46ch}
 @media(max-width:780px){.grid{grid-template-columns:1fr}.wrap{padding:16px 12px 40px}h1{font-size:22px}}
+
+/* game skin */
+body{background:linear-gradient(165deg,#4F8CFF 0%,#7A5CF5 55%,#B04BE8 100%) fixed;font-family:Nunito,system-ui,sans-serif;font-weight:700;color:var(--ink)}
+h1,.st b,.day b,.tb b,h2,h3,.wk,.cp h3,.add h3,.t h3{font-family:Rubik,Nunito,sans-serif;font-weight:800}
+h1{color:#fff;text-shadow:0 3px 0 var(--ol);font-size:28px}
+.sync,.st p{color:#E9E7FF}.st b{color:#FFD23F}
+.main,aside,.plan,.hero,.sc,.mb{background:#fff;color:var(--ink);border:3px solid var(--ol);border-radius:20px;box-shadow:0 6px 0 var(--ol)}
+.mb{background:#FFD23F}.mb button{background:var(--ink);color:#fff;border-radius:12px}
+.t{background:#F4F5FF;border:3px solid var(--ol);border-left:10px solid var(--c);border-radius:16px;padding:12px 14px;margin:0 0 14px;box-shadow:0 4px 0 var(--ol)}
+.meta b{color:var(--ink);filter:none}
+.meta b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);border:2px solid var(--ol);margin-right:6px}
+.ac button,.tabs button,.pn button,.day,.add button{border:3px solid var(--ol);border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ol);font-family:Nunito,sans-serif;font-weight:800;min-height:46px}
+.ac button:active,.tabs button:active,.pn button:active,.day:active,.add button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+.ac button.on{background:var(--ok);color:#fff}.ac button[data-v="m"].on{background:#FFD23F;color:var(--ink)}
+.tabs button.on,.pn button.on,.day.on{background:#FFD23F;color:var(--ink);border-color:var(--ol)}
+.add button{background:var(--ok);color:#fff}
+.day{border-radius:16px}
+u{border:2px solid var(--ol);background:#fff;border-radius:3px}u.f{background:var(--c)}
+.day.on u{border-color:var(--ol)!important}.day.on u.f{background:var(--c)!important}
+.rs input,.add input,.add select,.pt input,.set input{border:2px solid var(--ol);border-radius:12px;background:#fff;color:var(--ink)}
+.qr button{border:2px solid var(--ol);border-radius:12px;background:#fff}.qr button.on{background:#FFD23F;color:var(--ink);border-color:var(--ol)}
+.bar div{height:14px;background:#E6E8FF;border:2px solid var(--ol);border-radius:10px;overflow:hidden}.bar i{border-radius:8px}
+.tb{background:var(--ink);border-top:3px solid #FFD23F;border-radius:20px 20px 0 0}.tb button{border-radius:12px;font-weight:800}
+.pd{border-top:2px dashed var(--line)}
+:focus-visible{outline:3px solid var(--ol);outline-offset:2px}
+.hero{display:flex;gap:14px;align-items:center;padding:14px 16px;margin:16px 0 14px}
+.lvl{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#FFE066,#FFB400);border:4px solid var(--ol);box-shadow:0 4px 0 var(--ol);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.lvl b{font:900 28px/1 Rubik,sans-serif}.lvl span{font-size:10px;font-weight:800}
+.hb{flex:1;min-width:0}.hn{margin:0 0 6px;font-weight:800}.hs{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.xp{height:16px;background:#E6E8FF;border:2.5px solid var(--ol);border-radius:10px;overflow:hidden}
+.xp i{display:block;height:100%;background:linear-gradient(#FFE066,#FFB400);transition:width .5s}
+.flame{text-align:center;flex:none;font-size:28px;line-height:1}.flame b{display:block;font:900 22px Rubik,sans-serif}.flame small{display:block;font-size:11px;color:var(--mute)}
+.sk3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+.sc{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:10px solid var(--c)}
+.sc>div{flex:1;min-width:0}.sc .xp i{background:var(--c)}.ic{font-size:26px}
+.sn{margin:0 0 4px;display:flex;justify-content:space-between;gap:6px;font-weight:800;font-size:14px}
+.bds{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:0 0 8px}
+.bd{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 6px;border:2.5px solid var(--ol);border-radius:14px;background:#F4F5FF;opacity:.45;filter:grayscale(1)}
+.bd.on{opacity:1;filter:none;background:#FFF3B8;box-shadow:0 3px 0 var(--ol)}
+.bd span{font-size:28px}.bd small{font-size:12px;color:var(--mute);font-weight:600}
+.fx{position:fixed;left:50%;top:36%;z-index:40;font:900 38px Rubik,sans-serif;color:#FFD23F;-webkit-text-stroke:2px var(--ol);text-shadow:0 4px 0 var(--ol);pointer-events:none;animation:fxup 1.8s ease-out forwards}
+@keyframes fxup{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-90px) scale(1.25)}}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:41;background:#FFD23F;border:3px solid var(--ol);border-radius:16px;padding:10px 18px;font:900 16px Rubik,sans-serif;box-shadow:0 4px 0 var(--ol);text-align:center;max-width:90vw}
+@media(max-width:780px){.sk3{grid-template-columns:1fr}h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.fx{animation:none}.xp i{transition:none}}
 </style>
 </head>
 <body>
@@ -169,7 +211,7 @@ async function push(){if(busy||!ref||!dirty)return;busy=true;dirty=false;const p
  busy=false;if(dirty&&sync==="ok")push();if(p!==sync)render()}
 let st=load();const today=iso(new Date());
 if(!st.start)st.start=iso(add(dt(today),-wd(dt(today))));
-st.done=st.done||{};st.cp=st.cp||{};st.move=st.move||{};st.custom=st.custom||[];st.res=st.res||{};
+st.done=st.done||{};st.cp=st.cp||{};st.move=st.move||{};st.custom=st.custom||[];st.res=st.res||{};st.bd=st.bd||{};
 let sel=today;
 const weekNo=d=>Math.floor(Math.round((d-dt(st.start))/864e5)/7)+1;
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -191,7 +233,8 @@ function render(){
  const all=[0,1,2,3,4,5,6].flatMap(i=>tasksFor(add(mon,i)));
  const bars=["py","en","el"].map(k=>{const a=all.filter(t=>t.s===k),n=a.filter(t=>st.done[t.id]).length;return `<div class="bar" style="--c:${SK[k].c}"><p><span>${SK[k].n}</span><b>${n} из ${a.length}</b></p><div><i style="width:${a.length?n/a.length*100:0}%"></i></div></div>`}).join("");
  const cps=Object.keys(CP).map(k=>`<div class="cp" style="--c:${SK[k].c}"><h3>${SK[k].n}</h3>${CP[k].map((x,j)=>`<label><input type="checkbox" data-c="${k}${j}"${st.cp[k+j]?" checked":""}> ${x}</label>`).join("")}</div>`).join("");
- $("#app").innerHTML=`${timerBar()}<header><div><h1>Учебный график</h1><p class="sync" role="status">${gh.tok?GS[gs]:SYNC[sync]}</p></div><div class="st"><p><b>${Math.max(w,1)}/12</b>неделя</p><p><b>${streak()}</b>серия без пропусков</p></div></header>
+ $("#app").innerHTML=`${timerBar()}${fxHtml()}<header><div><h1>Учебный график</h1><p class="sync" role="status">${gh.tok?GS[gs]:SYNC[sync]}</p></div><div class="st"><p><b>${Math.max(w,1)}/12</b>неделя</p></div></header>
+${hero()}
 ${tabsBar()}${tab==="plan"?planView():tab==="log"?logView():`${monthBanner()}<nav class="strip" aria-label="Дни недели">${strip}</nav>
 <div class="grid"><section class="main"><h2>${D[wd(d)]}, ${d.getDate()} ${M[d.getMonth()]}</h2>${body}${nextNote(list,d)}</section>
 <aside><h2>Эта неделя</h2>${bars}<h2>Чек-поинты месяца</h2>${cps}<label class="set">Первая неделя начинается с понедельника этой даты<br><input type="date" id="start" value="${st.start}"></label>
@@ -200,6 +243,28 @@ ${ghBlock()}
 }
 function $(s){return document.querySelector(s)}
 let tab="day",pm="week";
+let fx=0,toast="";const IC={py:"🐍",en:"💬",el:"⚡"};
+function xpAll(){const X={py:0,en:0,el:0,ot:0};
+ for(const id in st.done){const v=st.done[id];let t=null;
+  if(id[0]==="c"){t=st.custom.find(c=>c.id===id)}else{const q=id.split("|");if(q.length===2&&/^\d{4}-\d{2}-\d{2}$/.test(q[0]))t=base(dt(q[0]))[+q[1]]}
+  if(!t||!(t.s in X))continue;
+  const o=st.res[id]||{};X[t.s]+=(v==="m"?15:t.m)+(o.r?5:0)+(o.q?5:0)}
+ return X}
+function lvl(x){const L=Math.floor(Math.sqrt(x/60))+1,lo=60*(L-1)*(L-1),hi=60*L*L;return{L:L,p:(x-lo)/(hi-lo),x:x,left:hi-x}}
+function lvAll(){const X=xpAll(),o={tot:X.py+X.en+X.el+X.ot};["py","en","el"].forEach(k=>o[k]=lvl(X[k]).L);o.P=Math.floor(Math.sqrt(o.tot/120))+1;return o}
+function gain(a){const b=lvAll();if(b.tot>a.tot){fx=b.tot-a.tot;toast="";
+ if(b.P>a.P)toast="Новый уровень героя: "+b.P+"!";else["py","en","el"].forEach(k=>{if(b[k]>a[k])toast=SK[k].n+": уровень "+b[k]+"!"});
+ if(typeof setTimeout!=="undefined")setTimeout(()=>{fx=0;toast="";render()},2200)}}
+function fxHtml(){return (fx?`<div class="fx">+${fx} XP</div>`:"")+(toast?`<div class="toast">${toast}</div>`:"")}
+function earn(){const X=xpAll(),cur=Math.max(weekNo(dt(today)),1),n=Object.keys(st.done).length,sr=streak();
+ let perfect=false;for(let w=1;w<=cur&&!perfect;w++){let all=[];for(let i=0;i<7;i++)all=all.concat(tasksFor(add(dt(st.start),(w-1)*7+i)));perfect=all.length>0&&all.every(t=>st.done[t.id])}
+ const nr=Object.values(st.res).filter(o=>o.r).length;
+ const B=[["first","👣","Первый шаг","Отметь первое занятие",n>0],["s3","🔥","Огонь","3 дня подряд",sr>=3],["s7","🚀","Неделя огня","7 дней подряд",sr>=7],["s14","🏆","Две недели","14 дней подряд",sr>=14],["py","🐍","Змеелов","600 XP в Python",X.py>=600],["en","💬","Болтун","600 XP в английском",X.en>=600],["el","⚡","Электрик","300 XP в электрике",X.el>=300],["log","📓","Летописец","10 записей о результатах",nr>=10],["perf","⭐","Идеальная неделя","Все занятия недели выполнены",perfect]];
+ let ch=false;B.forEach(b=>{if(b[4]&&!st.bd[b[0]]){st.bd[b[0]]=1;ch=true}});if(ch)save();return B}
+function badgesHtml(){return `<div class="bds">${earn().map(b=>`<div class="bd${st.bd[b[0]]?" on":""}"><span aria-hidden="true">${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small></div>`).join("")}</div>`}
+function hero(){const X=xpAll(),tot=X.py+X.en+X.el+X.ot,P=Math.floor(Math.sqrt(tot/120))+1,lo=120*(P-1)*(P-1),hi=120*P*P,p=(tot-lo)/(hi-lo);earn();
+ return `<section class="hero"><div class="lvl"><b>${P}</b><span>уровень</span></div><div class="hb"><p class="hn">Опыт героя: ${tot} XP</p><div class="xp"><i style="width:${Math.round(p*100)}%"></i></div><p class="hs">До следующего уровня ${hi-tot} XP</p></div><div class="flame"><span aria-hidden="true">🔥</span><b>${streak()}</b><small>дней подряд</small></div></section>
+<section class="sk3">${["py","en","el"].map(k=>{const v=lvl(X[k]);return `<div class="sc" style="--c:${SK[k].c}"><span class="ic" aria-hidden="true">${IC[k]}</span><div><p class="sn">${SK[k].n}<b>Ур. ${v.L}</b></p><div class="xp"><i style="width:${Math.round(v.p*100)}%"></i></div><p class="hs">${v.x} XP, до уровня ${v.L+1}: ${v.left}</p></div></div>`}).join("")}</section>`}
 let tmr=null;try{tmr=JSON.parse(localStorage.getItem("plan-tm"))}catch(e){}
 function tsave(){try{if(tmr)localStorage.setItem("plan-tm",JSON.stringify(tmr));else localStorage.removeItem("plan-tm")}catch(e){}}
 function tleft(){return tmr?(tmr.p!=null?tmr.p:Math.max(0,tmr.end-Date.now())):0}
@@ -231,13 +296,14 @@ function chartQ(rows){const W=340,H=150,L=24,B=22,T=8,n=rows.length,bw=(W-L-10)/
  rows.forEach((r,i)=>g+=`<text x="${L+i*bw+bw/2}" y="${H-6}" text-anchor="middle" style="fill:var(--mute)" font-size="10">${r.w}</text>`);
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Самооценка занятий по неделям" style="width:100%;height:auto;max-width:520px">${g}</svg>`}
 function logView(){const x=stats(),leg=["py","en","el"].map(k=>`<span class="lg"><u style="--c:${SK[k].c};background:${SK[k].c}"></u>${SK[k].n}</span>`).join("");
- return `<section class="plan"><h2>Часы занятий по неделям</h2><div class="lgs">${leg}</div>${chartMin(x.rows)}<h2>Как прошли занятия (самооценка 1–5)</h2>${chartQ(x.rows)}<h2>Записи</h2>${x.log.length?x.log.map(e=>`<p class="le" style="--c:${SK[e.s]?SK[e.s].c:"var(--ink)"}"><b>${e.d.slice(8)}.${e.d.slice(5,7)}</b> ${e.t}${e.r?`, результат: <b>${esc(e.r)}</b>`:""}${e.q?`, оценка ${e.q} из 5`:""}</p>`).join(""):`<p class="rest">Пока записей нет. Когда отметишь занятие, под ним появится поле для результата и оценка.</p>`}</section>`}
+ return `<section class="plan"><h2>Награды</h2>${badgesHtml()}<h2>Часы занятий по неделям</h2><div class="lgs">${leg}</div>${chartMin(x.rows)}<h2>Как прошли занятия (самооценка 1–5)</h2>${chartQ(x.rows)}<h2>Записи</h2>${x.log.length?x.log.map(e=>`<p class="le" style="--c:${SK[e.s]?SK[e.s].c:"var(--ink)"}"><b>${e.d.slice(8)}.${e.d.slice(5,7)}</b> ${e.t}${e.r?`, результат: <b>${esc(e.r)}</b>`:""}${e.q?`, оценка ${e.q} из 5`:""}</p>`).join(""):`<p class="rest">Пока записей нет. Когда отметишь занятие, под ним появится поле для результата и оценка.</p>`}</section>`}
 if(typeof navigator!=="undefined"&&"serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
-function snap(){return{start:st.start,done:st.done,cp:st.cp,move:st.move,custom:st.custom,res:st.res}}
+function snap(){return{start:st.start,done:st.done,cp:st.cp,move:st.move,custom:st.custom,res:st.res,bd:st.bd}}
 function normX(o){const R=/^\d{4}-\d{2}-\d{2}$/;st.move={};
  if(o.move&&typeof o.move==="object")for(const k in o.move)if(/^\d{4}-\d{2}-\d{2}\|\d+$/.test(k)&&R.test(o.move[k]))st.move[k]=o.move[k];
  st.custom=Array.isArray(o.custom)?o.custom.filter(c=>c&&R.test(c.date)).slice(0,300).map(c=>({id:String(c.id||"").replace(/[^\w-]/g,"").slice(0,40),date:c.date,s:["py","en","el","ot"].includes(c.s)?c.s:"ot",m:Math.min(Math.max(+c.m||30,5),300),t:String(c.t||"").slice(0,120),h:String(c.h||"").slice(0,400)})).filter(c=>c.id):[];
- st.res={};if(o.res&&typeof o.res==="object")for(const k in o.res){if(!/^(\d{4}-\d{2}-\d{2}\|\d+|c[\w-]{1,39})$/.test(k))continue;const v=o.res[k]||{};st.res[k]={r:String(v.r||"").slice(0,80),q:[1,2,3,4,5].includes(+v.q)?+v.q:0}}}
+ st.res={};if(o.res&&typeof o.res==="object")for(const k in o.res){if(!/^(\d{4}-\d{2}-\d{2}\|\d+|c[\w-]{1,39})$/.test(k))continue;const v=o.res[k]||{};st.res[k]={r:String(v.r||"").slice(0,80),q:[1,2,3,4,5].includes(+v.q)?+v.q:0}}
+ st.bd={};if(o.bd&&typeof o.bd==="object")for(const k in o.bd)if(/^[a-z0-9]{2,12}$/.test(k)&&o.bd[k])st.bd[k]=1}
 function moveTask(id,date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
  const c=st.custom.find(x=>x.id===id);
  if(c)c.date=date;else if(id.split("|")[0]===date)delete st.move[id];else st.move[id]=date;
@@ -316,8 +382,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.dataset.x==="tpause"&&tmr){tmr.p=Math.max(0,tmr.end-Date.now());tsave()}
  else if(b.dataset.x==="tresume"&&tmr){tmr.end=Date.now()+tmr.p;tmr.p=null;tsave()}
  else if(b.dataset.x==="tstop"){tmr=null;tsave()}
- else if(b.dataset.x==="tdone"&&tmr){st.done[tmr.id]="f";tmr=null;tsave();save()}
- else if(b.dataset.t){const id=b.dataset.t,v=b.dataset.v;if(st.done[id]===v)delete st.done[id];else st.done[id]=v;save()}
+ else if(b.dataset.x==="tdone"&&tmr){const a0=lvAll();st.done[tmr.id]="f";tmr=null;tsave();save();gain(a0)}
+ else if(b.dataset.t){const id=b.dataset.t,v=b.dataset.v;const a0=lvAll();if(st.done[id]===v)delete st.done[id];else st.done[id]=v;save();gain(a0)}
  else if(b.dataset.x==="out"){exportP();return}
  else if(b.dataset.x==="tok"){const v=(($("#tok")||{}).value||"").trim();if(v){gh.tok=v;try{localStorage.setItem("plan-gh",v)}catch(e){}gs="wait";render();ghPull()}return}
  else if(b.dataset.x==="ack"){st.ack1=true;save();render();return}
