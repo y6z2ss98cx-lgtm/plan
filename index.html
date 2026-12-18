@@ -156,6 +156,9 @@ u{border:2px solid var(--ol);background:#fff;border-radius:3px}u.f{background:va
 .stg.cur{background:#FFF3B8;box-shadow:0 4px 0 var(--ol)}.stg.fin{background:#E3FFE9}.stg h3{margin:0 0 8px}
 .ms{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;font-size:15px}.ms small{color:var(--mute);font-weight:600}
 .ms input{margin-top:3px;width:18px;height:18px;accent-color:var(--ok);flex:none}.ms.ok{opacity:.8}
+.od{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.odb{display:flex;gap:6px}.odb button{font:700 13px Nunito,sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ol);border-radius:10px;min-height:36px;padding:0 10px;cursor:pointer}
+.plan+.plan{margin-top:16px}
 @media(max-width:780px){.sk3{grid-template-columns:1fr}h1{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.fx{animation:none}.xp i{transition:none}}
 </style>
@@ -235,16 +238,17 @@ if(!st.start)st.start=iso(add(dt(today),-wd(dt(today))));
 st.done=st.done||{};st.cp=st.cp||{};st.move=st.move||{};st.custom=st.custom||[];st.res=st.res||{};st.bd=st.bd||{};st.bs=st.bs||{};st.rm=st.rm||{};st.wx=st.wx||0;st.q=st.q||{d:"",n:0,py:0,el:0,tot:0};st.words=st.words||[];
 let sel=today;
 const weekNo=d=>Math.floor(Math.round((d-dt(st.start))/864e5)/7)+1;
+const pdx=d=>((Math.round((d-dt(st.start))/864e5)%7)+7)%7;
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function base(d){return tasks(wd(d),weekNo(d)).map((t,k)=>({...t,id:iso(d)+"|"+k}))}
+function base(d){const w=weekNo(d);if(w<1)return[];return tasks(pdx(d),w).map((t,k)=>({...t,id:iso(d)+"|"+k}))}
 function tasksFor(d){const x=iso(d);
  const own=base(d).filter(t=>!st.move[t.id]||st.move[t.id]===x);
  const into=Object.keys(st.move).filter(id=>st.move[id]===x&&id.split("|")[0]!==x).map(id=>{const q=id.split("|");return base(dt(q[0]))[+q[1]]}).filter(Boolean);
  const cu=st.custom.filter(c=>c.date===x).map(c=>({s:c.s,m:c.m,t:esc(c.t),h:esc(c.h),id:c.id,c:1}));
  return own.concat(into,cu)}
 const any=d=>tasksFor(d).some(t=>st.done[t.id]);
-function streak(){let n=0,d=dt(today);if(wd(d)<6&&!any(d))d=add(d,-1);
- for(let c=0;c<400;c++){if(wd(d)<6){if(any(d))n++;else break}d=add(d,-1)}return n}
+function streak(){let n=0,d=dt(today);if(tasksFor(d).length&&!any(d))d=add(d,-1);
+ for(let c=0;c<400;c++){if(tasksFor(d).length){if(any(d))n++;else break}d=add(d,-1)}return n}
 function render(){
  const d=dt(sel),w=weekNo(d),mon=add(d,-wd(d)),list=tasksFor(d);
  let strip="";
@@ -256,15 +260,31 @@ function render(){
  const cps=Object.keys(CP).map(k=>`<div class="cp" style="--c:${SK[k].c}"><h3>${SK[k].n}</h3>${CP[k].map((x,j)=>`<label><input type="checkbox" data-c="${k}${j}"${st.cp[k+j]?" checked":""}> ${x}</label>`).join("")}</div>`).join("");
  $("#app").innerHTML=`${timerBar()}${fxHtml()}<header><div><h1>Учебный график</h1><p class="sync" role="status">${gh.tok?GS[gs]:SYNC[sync]}</p></div><div class="st"><p><b>${Math.max(w,1)}/12</b>неделя</p></div></header>
 ${hero()}
-${tabsBar()}${tab==="plan"?planView():tab==="log"?logView():tab==="words"?wordsView():tab==="quiz"?quizView():tab==="goal"?goalView():`${monthBanner()}${bossHtml(w)}<nav class="strip" aria-label="Дни недели">${strip}</nav>
+${tabsBar()}${tab==="today"?todayView():tab==="plan"?planView():tab==="log"?logView():tab==="words"?wordsView():tab==="quiz"?quizView():tab==="goal"?goalView():`${monthBanner()}${bossHtml(w)}<nav class="strip" aria-label="Дни недели">${strip}</nav>
 <div class="grid"><section class="main"><h2>${D[wd(d)]}, ${d.getDate()} ${M[d.getMonth()]}</h2>${body}${nextNote(list,d)}</section>
-<aside><h2>Эта неделя</h2>${bars}<h2>Чек-поинты месяца</h2>${cps}<label class="set">Первая неделя начинается с понедельника этой даты<br><input type="date" id="start" value="${st.start}"></label>
+<aside><h2>Эта неделя</h2>${bars}<h2>Чек-поинты месяца</h2>${cps}<label class="set">Первый день программы (с него идёт отсчёт недель)<br><input type="date" id="start" value="${st.start}"></label>
 ${ghBlock()}
 <div class="io"><button data-x="out">Сохранить прогресс в файл</button><label class="fl">Загрузить из файла<input type="file" id="inp" accept="application/json,.json" hidden></label></div><p class="set">Файл с прогрессом можно хранить как копию или загрузить на другом устройстве.</p></aside></div>`}`;
 }
 function $(s){return document.querySelector(s)}
-let tab="day",pm="week";
+let tab="today",pm="week";
 let rv=null,qz=null;
+function tcard(t){const v=st.done[t.id];return `<article class="t" style="--c:${SK[t.s].c}"><p class="meta"><b>${SK[t.s].n}</b>, ${t.m} мин</p><h3>${t.t}</h3>${t.h?`<p class="hw"><b>Домашнее задание:</b> ${t.h}</p>`:""}<div class="ac"><button class="${v==="f"?"on":""}" data-t="${t.id}" data-v="f">Сделано</button><button class="${v==="m"?"on":""}" data-t="${t.id}" data-v="m">Только 15 минут</button><button data-ts="${t.id}">Таймер ${t.m} мин</button></div>${resBox(t,v)}</article>`}
+function overdue(){const s0=dt(st.start),n=Math.min(Math.round((dt(today)-s0)/864e5),150),out=[];
+ for(let i=0;i<n;i++){const d=add(s0,i);tasksFor(d).forEach(t=>{if(!st.done[t.id]&&t.s!=="rv")out.push({id:t.id,t:t.t,m:t.m,s:t.s,date:iso(d)})})}
+ return out}
+function todayView(){const d=dt(today),list=tasksFor(d),w=weekNo(d),od=overdue(),mon=add(d,-wd(d)),nx=iso(add(mon,7)),fd=x=>{const y=dt(x);return y.getDate()+" "+M[y.getMonth()]};
+ const left=list.filter(t=>!st.done[t.id]).length,mins=list.reduce((a,t)=>a+t.m,0);
+ let h=`<section class="plan"><h2>Сегодня, ${D[wd(d)].toLowerCase()}, ${d.getDate()} ${M[d.getMonth()]}</h2>`;
+ if(!Object.keys(st.done).length&&st.start!==today)h+=`<div class="ex"><p style="margin:0 0 6px">Ты ещё не начал. Сделай сегодняшний день первым днём программы: все занятия сдвинутся.</p><button class="big" data-x="start" data-v="today">Начать сегодня</button></div>`;
+ if(w<1)h+=`<p class="set">Программа стартует ${fd(st.start)}. Если не хочется ждать, добавь разминку на сегодня.</p>`;
+ if(list.length)h+=`<p class="set">${left?"Осталось занятий: "+left+" из "+list.length+", всего "+mins+" минут. Нет сил? Нажми «Только 15 минут», и день засчитается.":"На сегодня всё выполнено. Остальное можно не трогать."}</p>`+list.map(tcard).join("");
+ else h+=`<p class="rest">${w>=1&&pdx(d)===6?"Сегодня день отдыха по плану.":"На сегодня занятий нет."}</p>`;
+ if(w<1||(!list.length&&pdx(d)!==6))h+=`<button class="big" data-x="warm">Добавить разминку на сегодня (2 по 15 минут)</button>`;
+ h+=`</section>`;
+ if(od.length)h+=`<section class="plan"><h2>Пропущено: ${od.length}</h2><p class="set">Это не провал: любое занятие можно перенести.</p>${od.slice(0,10).map(t=>`<p class="od"><span><b>${fd(t.date)}</b> ${t.t} (${t.m} мин)</span><span class="odb"><button data-x="od" data-id="${t.id}" data-n="0">На сегодня</button><button data-x="od" data-id="${t.id}" data-n="1">На завтра</button></span></p>`).join("")}${od.length>10?`<p class="set">И ещё ${od.length-10}</p>`:""}<button class="big" data-x="odall">Раскидать пропущенное по ближайшим дням</button></section>`;
+ h+=`<section class="plan"><h2>Сдвинуть программу</h2><p class="set">Сейчас старт: ${fd(st.start)}. Если пропущено слишком много, проще начать заново с понедельника.</p><div class="pn"><button data-x="start" data-v="today">Начать сегодня</button><button data-x="start" data-v="next">С понедельника ${fd(nx)}</button><button data-x="start" data-v="this">С понедельника этой недели</button></div></section>`;
+ return h}
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
 const BS=[["🕷️","Баг-паук"],["👾","Слово-призрак"],["⚡","Король замыканий"],["🐉","Дракон циклов"],["🦖","Тираннозавр списков"],["🐙","Осьминог функций"],["🧟","Зомби-синтаксис"],["🦂","Скорпион ошибок"],["🤖","Робот-перфекционист"],["👻","Призрак повторений"],["👹","Тролль проектов"],["🐲","Финальный дракон"]];
 function bossInfo(w){let tot=0,dmg=0;for(let i=0;i<7;i++){tasksFor(add(dt(st.start),(w-1)*7+i)).forEach(t=>{if(t.s!=="py"&&t.s!=="en"&&t.s!=="el")return;tot+=t.m;const v=st.done[t.id];if(v)dmg+=v==="m"?15:t.m})}return{tot:tot,dmg:Math.min(dmg,tot)}}
@@ -387,11 +407,9 @@ function normX(o){const R=/^\d{4}-\d{2}-\d{2}$/;st.move={};
  const nn=(v,mx)=>Math.min(Math.max(+v||0,0),mx);st.wx=nn(o.wx,100000);const qq=o.q||{};
  st.q={d:/^\d{4}-\d{2}-\d{2}$/.test(qq.d)?qq.d:"",n:nn(qq.n,999),py:nn(qq.py,100000),el:nn(qq.el,100000),tot:nn(qq.tot,100000)};
  st.words=Array.isArray(o.words)?o.words.slice(0,1000).map(w=>({id:String(w.id||"").replace(/[^\w-]/g,"").slice(0,24),en:String(w.en||"").slice(0,60),ru:String(w.ru||"").slice(0,60),b:nn(w.b,4),d:/^\d{4}-\d{2}-\d{2}$/.test(w.d)?w.d:today})).filter(w=>w.id&&w.en&&w.ru):[]}
-function moveTask(id,date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
- const c=st.custom.find(x=>x.id===id);
- if(c)c.date=date;else if(id.split("|")[0]===date)delete st.move[id];else st.move[id]=date;
- save();render()}
-function tabsBar(){return `<div class="tabs"><button class="${tab==="day"?"on":""}" data-tab="day">День</button><button class="${tab==="plan"?"on":""}" data-tab="plan">Неделя и месяц</button><button class="${tab==="log"?"on":""}" data-tab="log">Журнал</button><button class="${tab==="words"?"on":""}" data-tab="words">Слова</button><button class="${tab==="quiz"?"on":""}" data-tab="quiz">Викторина</button><button class="${tab==="goal"?"on":""}" data-tab="goal">Цель</button></div>`}
+function setMove(id,date){const c=st.custom.find(x=>x.id===id);if(c)c.date=date;else if(id.split("|")[0]===date)delete st.move[id];else st.move[id]=date}
+function moveTask(id,date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;setMove(id,date);save();render()}
+function tabsBar(){return `<div class="tabs"><button class="${tab==="today"?"on":""}" data-tab="today">Сегодня</button><button class="${tab==="day"?"on":""}" data-tab="day">День</button><button class="${tab==="plan"?"on":""}" data-tab="plan">Неделя и месяц</button><button class="${tab==="log"?"on":""}" data-tab="log">Журнал</button><button class="${tab==="words"?"on":""}" data-tab="words">Слова</button><button class="${tab==="quiz"?"on":""}" data-tab="quiz">Викторина</button><button class="${tab==="goal"?"on":""}" data-tab="goal">Цель</button></div>`}
 function planView(){
  const w=weekNo(dt(sel)),wk0=pm==="week"?w:Math.floor((w-1)/4)*4+1,n=pm==="week"?1:4,first=add(dt(st.start),(wk0-1)*7);
  let out="";
@@ -461,7 +479,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.dataset.pm)pm=b.dataset.pm;
  else if(b.dataset.nav)sel=iso(add(dt(sel),+b.dataset.nav*(pm==="week"?7:28)));
  else if(b.dataset.rt){const id=b.dataset.rt,q=+b.dataset.v,o=st.res[id]=st.res[id]||{r:"",q:0};o.q=o.q===q?0:q;save()}
- else if(b.dataset.ts){const t=tasksFor(dt(sel)).find(x=>x.id===b.dataset.ts);if(t){tmr={id:t.id,t:t.t,end:Date.now()+t.m*60000,p:null};tsave()}}
+ else if(b.dataset.ts){const t=tasksFor(dt(tab==="today"?today:sel)).find(x=>x.id===b.dataset.ts);if(t){tmr={id:t.id,t:t.t,end:Date.now()+t.m*60000,p:null};tsave()}}
  else if(b.dataset.x==="tpause"&&tmr){tmr.p=Math.max(0,tmr.end-Date.now());tsave()}
  else if(b.dataset.x==="tresume"&&tmr){tmr.end=Date.now()+tmr.p;tmr.p=null;tsave()}
  else if(b.dataset.x==="tstop"){tmr=null;tsave()}
@@ -480,6 +498,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
    if(st.q.n<10){const a0=lvAll();st.q.n++;st.q[q.s]+=4;qz.xp+=4;save();gain(a0)}else save()}}
  else if(b.dataset.x==="qn"&&qz){qz.i++;qz.a=null}
  else if(b.dataset.x==="qend")qz=null;
+ else if(b.dataset.x==="od"){setMove(b.dataset.id,iso(add(dt(today),+b.dataset.n)));save()}
+ else if(b.dataset.x==="odall"){let d=dt(today);overdue().forEach(t=>{while(pdx(d)===6)d=add(d,1);setMove(t.id,iso(d));d=add(d,1)});save()}
+ else if(b.dataset.x==="start"){const m=add(dt(today),-wd(dt(today))),to=b.dataset.v==="today"?dt(today):(b.dataset.v==="next"?add(m,7):m);
+  if(Object.keys(st.done).length&&typeof confirm!=="undefined"&&!confirm("Отметки о выполнении могут сместиться относительно занятий. Продолжить?"))return;
+  st.start=iso(to);if(b.dataset.v==="today")st.move={};save()}
+ else if(b.dataset.x==="warm"){const nid=()=>"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  [["py","Разминка: Cisco Python","Открой курс и пройди 15 минут с того места, где остановился. Достаточно одного раздела"],["en","Разминка: урок 1 «Полиглота»","Посмотри первые 15 минут урока 1 и повтори вслух 5 фраз"]].forEach(a=>{if(!st.custom.some(c=>c.date===today&&c.t===esc(a[1])||c.date===today&&c.t===a[1]))st.custom.push({id:nid(),date:today,s:a[0],m:15,t:a[1],h:a[2]})});save()}
  else if(b.dataset.t){const id=b.dataset.t,v=b.dataset.v;const a0=lvAll();if(st.done[id]===v)delete st.done[id];else st.done[id]=v;save();gain(a0)}
  else if(b.dataset.x==="out"){exportP();return}
  else if(b.dataset.x==="tok"){const v=(($("#tok")||{}).value||"").trim();if(v){gh.tok=v;try{localStorage.setItem("plan-gh",v)}catch(e){}gs="wait";render();ghPull()}return}
@@ -493,7 +518,7 @@ document.addEventListener("change",e=>{const c=e.target;
  else if(c.dataset.rm){if(c.checked)st.rm[c.dataset.rm]=1;else delete st.rm[c.dataset.rm];save();render()}
  else if(c.dataset.mv){moveTask(c.dataset.mv,c.value)}
  else if(c.id==="inp"&&c.files[0]){importP(c.files[0]);c.value=""}
- else if(c.id==="start"&&c.value){const x=dt(c.value);st.start=iso(add(x,-wd(x)));save();render()}});
+ else if(c.id==="start"&&c.value){st.start=c.value;save();render()}});
 render();
 (async()=>{
  const timer=setTimeout(()=>{if(sync!=="ok"){sync="wait";render()}},10000);
